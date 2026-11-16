@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athenas</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="top">
+    <a class="brand" href="#">
+        <span class="mark">A</span>
+        <span>ATHENAS<small>PERFUMES</small></span>
+    </a>
+
+    <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+    </nav>
+
+    <button class="cartbtn" onclick="openCart()">
+        🛍️ Carrito <b id="count">0</b>
+    </button>
+</header>
+
+<main>
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">TU ESENCIA, TU ESTILO</p>
+        <h1>Una fragancia.<br>
+        <em>Una impresión inolvidable.</em></h1>
+
+        <p>
+            Encontrá ese aroma que habla de vos.<br>
+            Explorá nuestra selección de perfumes.
+        </p>
+
+        <a class="cta" href="#catalogo">VER PERFUMES ↗</a>
+    </div>
+
+    <div class="hero-bottle">
+        ATHENAS
+        <small>EAU DE PARFUM</small>
+    </div>
+</section>
+
+<section class="catalog" id="catalogo">
+
+    <div class="heading">
+        <div>
+            <p class="eyebrow">NUESTRA SELECCIÓN</p>
+            <h2>Encontrá tu perfume</h2>
+        </div>
+
+        <p>Elegí tus favoritos y sumalos al carrito.</p>
+    </div>
+
+    <div class="grid" id="products"></div>
+
+</section>
+
+<section class="about" id="nosotros">
+    <p class="eyebrow">ATHENAS</p>
+    <h2>El detalle que te hace único.</h2>
+    <p>Descubrí tu próximo aroma favorito.</p>
+
+    <a href="https://www.instagram.com/athenas.arg/"
+       target="_blank">
+       SEGUINOS EN INSTAGRAM ↗
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <a class="brand" href="#">
+        <span class="mark">A</span>
+        <span>ATHENAS<small>PERFUMES</small></span>
+    </a>
+
+    <p>© <span id="year"></span> Athenas. Todos los derechos reservados.</p>
+
+    <a href="https://www.instagram.com/athenas.arg/">
+        @athenas.arg
+    </a>
+</footer>
+
+<!-- CARRITO -->
+
+<div class="shade" id="shade" onclick="closeCart()"></div>
+
+<aside class="drawer" id="drawer">
+
+    <div class="drawerhead">
+        <div>
+            <p class="eyebrow">ATHENAS</p>
+            <h2>Tu carrito</h2>
+        </div>
+
+        <button class="close" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="items" id="items"></div>
+
+    <div>
+        <div class="total">
+            <span>Total</span>
+            <strong id="total">A confirmar</strong>
+        </div>
+
+        <button class="finish" onclick="checkout()">
+            CONSULTAR PEDIDO →
+        </button>
+
+        <p class="note">
+            El pedido se envía por WhatsApp para confirmar precios y disponibilidad.
+        </p>
+    </div>
+     <script src="java.js"></script>
+</aside>
+</body>
+</html>
