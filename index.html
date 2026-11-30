@@ -1,124 +1,103 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Athenas</title>
-    <link rel="stylesheet" href="estilo.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHENAS | Perfumes</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="top">
-    <a class="brand" href="#">
-        <span class="mark">A</span>
-        <span>ATHENAS<small>PERFUMES</small></span>
-    </a>
-
+  <header class="header">
+    <a href="#" class="logo">ATHENAS<span>.</span></a>
     <nav>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#nosotros">Nosotros</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">Perfumes</a>
+      <a href="#historial">Compras</a>
     </nav>
-
-    <button class="cartbtn" onclick="openCart()">
-        🛍️ Carrito <b id="count">0</b>
+    <button class="cart-button" id="openCart">
+      🛒 Carrito <span id="cartCount">0</span>
     </button>
-</header>
+  </header>
 
-<main>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow">EL ARTE DE DEJAR HUELLA</p>
+        <h1>Tu esencia.<br><span>Tu identidad.</span></h1>
+        <p>Descubrí fragancias únicas que representan tu personalidad.</p>
+        <a href="#catalogo" class="primary-button">Explorar perfumes</a>
+      </div>
+      <div class="hero-decoration">A</div>
+    </section>
 
-<section class="hero">
-    <div>
-        <p class="eyebrow">TU ESENCIA, TU ESTILO</p>
-        <h1>Una fragancia.<br>
-        <em>Una impresión inolvidable.</em></h1>
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <p class="eyebrow">NUESTRA COLECCIÓN</p>
+        <h2>Encontrá tu fragancia</h2>
+        <p>Elegí tu perfume favorito y agregalo al carrito.</p>
+      </div>
 
-        <p>
-            Encontrá ese aroma que habla de vos.<br>
-            Explorá nuestra selección de perfumes.
-        </p>
+      <div id="loading" class="loading">Cargando perfumes...</div>
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
 
-        <a class="cta" href="#catalogo">VER PERFUMES ↗</a>
-    </div>
+    <section class="history-section" id="historial">
+      <p class="eyebrow">TUS PEDIDOS</p>
+      <h2>Historial de compras</h2>
+      <div id="purchaseHistory" class="history-list">
+        Todavía no realizaste compras.
+      </div>
+    </section>
+  </main>
 
-    <div class="hero-bottle">
-        ATHENAS
-        <small>EAU DE PARFUM</small>
-    </div>
-</section>
-
-<section class="catalog" id="catalogo">
-
-    <div class="heading">
-        <div>
-            <p class="eyebrow">NUESTRA SELECCIÓN</p>
-            <h2>Encontrá tu perfume</h2>
-        </div>
-
-        <p>Elegí tus favoritos y sumalos al carrito.</p>
-    </div>
-
-    <div class="grid" id="products"></div>
-
-</section>
-
-<section class="about" id="nosotros">
-    <p class="eyebrow">ATHENAS</p>
-    <h2>El detalle que te hace único.</h2>
-    <p>Descubrí tu próximo aroma favorito.</p>
-
-    <a href="https://www.instagram.com/athenas.arg/"
-       target="_blank">
-       SEGUINOS EN INSTAGRAM ↗
+  <footer>
+    <h2>ATHENAS<span>.</span></h2>
+    <p>La esencia que te representa.</p>
+    <a href="https://www.instagram.com/athenas.arg/" target="_blank">
+      Instagram: @athenas.arg
     </a>
-</section>
+    <p class="copyright">© 2026 ATHENAS. Todos los derechos reservados.</p>
+  </footer>
 
-</main>
+  <div class="overlay" id="overlay"></div>
 
-<footer>
-    <a class="brand" href="#">
-        <span class="mark">A</span>
-        <span>ATHENAS<small>PERFUMES</small></span>
-    </a>
-
-    <p>© <span id="year"></span> Athenas. Todos los derechos reservados.</p>
-
-    <a href="https://www.instagram.com/athenas.arg/">
-        @athenas.arg
-    </a>
-</footer>
-
-<!-- CARRITO -->
-
-<div class="shade" id="shade" onclick="closeCart()"></div>
-
-<aside class="drawer" id="drawer">
-
-    <div class="drawerhead">
-        <div>
-            <p class="eyebrow">ATHENAS</p>
-            <h2>Tu carrito</h2>
-        </div>
-
-        <button class="close" onclick="closeCart()">×</button>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Tu carrito</h2>
+      <button id="closeCart" class="close-button">✕</button>
     </div>
 
-    <div class="items" id="items"></div>
-
-    <div>
-        <div class="total">
-            <span>Total</span>
-            <strong id="total">A confirmar</strong>
-        </div>
-
-        <button class="finish" onclick="checkout()">
-            CONSULTAR PEDIDO →
-        </button>
-
-        <p class="note">
-            El pedido se envía por WhatsApp para confirmar precios y disponibilidad.
-        </p>
+    <div id="cartItems" class="cart-items">
+      Tu carrito está vacío.
     </div>
-     <script src="java.js"></script>
-</aside>
+
+    <div class="cart-footer">
+      <div class="total-line">
+        <span>Total:</span>
+        <strong id="cartTotal">$0</strong>
+      </div>
+      <button id="checkoutButton" class="primary-button full-button">
+        Finalizar compra
+      </button>
+    </div>
+  </aside>
+
+  <div class="modal" id="detailModal">
+    <button class="close-button modal-close" id="closeDetail">✕</button>
+    <div id="detailContent"></div>
+  </div>
+
+  <div class="modal success-modal" id="successModal">
+    <div class="success-icon">✓</div>
+    <h2>¡Compra realizada!</h2>
+    <p>Tu pedido fue registrado correctamente.</p>
+    <button id="closeSuccess" class="primary-button">Aceptar</button>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="java.js"></script>
 </body>
 </html>
