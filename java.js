@@ -1,25 +1,10 @@
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { db } from "./firebase-config.js";
 import {
-  getFirestore,
   collection,
   getDocs,
   addDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCbCZ4J2utbznUSOHaKbuxxxMA4HiwnlXM",
-  authDomain: "athenas-a89bb.firebaseapp.com",
-  projectId: "athenas-a89bb",
-  storageBucket: "athenas-a89bb.firebasestorage.app",
-  messagingSenderId: "578298804374",
-  appId: "1:578298804374:web:4239409cf75d5f3d2aeab7",
-  measurementId: "G-DLMJXMT2RK"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+} from "https://gstatic.com";
 
 let products = [];
 let cart = JSON.parse(localStorage.getItem("athenas_cart")) || [];
@@ -36,11 +21,13 @@ const successModal = document.getElementById("successModal");
 const toast = document.getElementById("toast");
 
 function formatPrice(price) {
+  const num = Number(price);
+  if (isNaN(num)) return "$ 0";
   return new Intl.NumberFormat("es-AR", {
     style: "currency",
     currency: "ARS",
     maximumFractionDigits: 0
-  }).format(price);
+  }).format(num);
 }
 
 function saveCart() {
@@ -53,8 +40,10 @@ function saveHistory() {
 
 async function loadProducts() {
   const loading = document.getElementById("loading");
-  loading.textContent = "Cargando perfumes...";
-  loading.style.display = "block";
+  if (loading) {
+    loading.textContent = "Cargando perfumes...";
+    loading.style.display = "block";
+  }
 
   try {
     const snapshot = await getDocs(collection(db, "perfumes"));
@@ -63,21 +52,24 @@ async function loadProducts() {
       id: doc.id
     }));
   } catch (error) {
-    console.error("Error cargando productos:", error);
-    loading.textContent = "No se pudieron cargar los perfumes. Intentá nuevamente más tarde.";
+    console.error("Error cargando productos desde Firebase:", error);
+    if (loading) {
+      loading.textContent = "No se pudieron cargar los perfumes. Revisá la conexión o las reglas de Firebase.";
+    }
     return;
   }
 
   if (products.length === 0) {
-    loading.textContent = "Todavía no hay perfumes disponibles.";
+    if (loading) loading.textContent = "Todavía no hay perfumes disponibles.";
     return;
   }
 
-  loading.style.display = "none";
+  if (loading) loading.style.display = "none";
   renderProducts();
 }
 
 function renderProducts() {
+  if (!productsGrid) return;
   productsGrid.innerHTML = "";
 
   products.forEach(product => {
@@ -85,15 +77,15 @@ function renderProducts() {
     card.className = "product-card";
 
     const imageHTML = product.image
-      ? `<img src="${product.image}" alt="${product.name}">`
+      ? `<img src="${product.image}" alt="${product.name || "Perfume"}">`
       : `<div class="product-placeholder">✧</div>`;
 
     card.innerHTML = `
       <div class="product-image">${imageHTML}</div>
       <div class="product-info">
         <span class="product-category">${product.category || "Fragancia"}</span>
-        <h3>${product.name}</h3>
-        <p class="product-price">${formatPrice(Number(product.price))}</p>
+        <h3>${product.name || "Sin nombre"}</h3>
+        <p class="product-price">${formatPrice(product.price)}</p>
         <div class="product-actions">
           <button class="detail-button">Ver detalle</button>
           <button class="add-button">Agregar</button>
@@ -115,7 +107,7 @@ function renderProducts() {
 
 function showDetail(id) {
   const product = products.find(item => String(item.id) === String(id));
-  if (!product) return;
+  if (!product || !detailModal) return;
 
   const imageHTML = product.image
     ? `<img src="${product.image}" alt="${product.name}">`
@@ -126,7 +118,7 @@ function showDetail(id) {
     <h2>${product.name}</h2>
     <div class="detail-image">${imageHTML}</div>
     <p class="detail-description">${product.description || "Descubrí esta fragancia de ATHENAS."}</p>
-    <h3>${formatPrice(Number(product.price))}</h3>
+    <h3>${formatPrice(product.price)}</h3>
     <br>
     <button class="primary-button" id="detailAddButton">Agregar al carrito</button>
   `;
@@ -144,14 +136,13 @@ function addToCart(id) {
   if (!product) return;
 
   const existing = cart.find(item => String(item.id) === String(id));
-
   if (existing) {
     existing.quantity++;
   } else {
     cart.push({
       id: product.id,
       name: product.name,
-      price: Number(product.price),
+      price: Number(product.price) || 0,
       quantity: 1
     });
   }
@@ -166,7 +157,6 @@ function changeQuantity(id, amount) {
   if (!item) return;
 
   item.quantity += amount;
-
   if (item.quantity <= 0) {
     cart = cart.filter(product => String(product.id) !== String(id));
   }
@@ -186,8 +176,10 @@ function renderCart() {
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  cartCount.textContent = totalItems;
-  cartTotal.textContent = formatPrice(total);
+  if (cartCount) cartCount.textContent = totalItems;
+  if (cartTotal) cartTotal.textContent = formatPrice(total);
+
+  if (!cartItems) return;
 
   if (cart.length === 0) {
     cartItems.innerHTML = "<p>Tu carrito está vacío.</p>";
@@ -195,7 +187,6 @@ function renderCart() {
   }
 
   cartItems.innerHTML = "";
-
   cart.forEach(item => {
     const element = document.createElement("div");
     element.className = "cart-item";
@@ -217,17 +208,9 @@ function renderCart() {
       </div>
     `;
 
-    element.querySelector(".minus").addEventListener("click", () => {
-      changeQuantity(item.id, -1);
-    });
-
-    element.querySelector(".plus").addEventListener("click", () => {
-      changeQuantity(item.id, 1);
-    });
-
-    element.querySelector(".remove-button").addEventListener("click", () => {
-      removeFromCart(item.id);
-    });
+    element.querySelector(".minus").addEventListener("click", () => changeQuantity(item.id, -1));
+    element.querySelector(".plus").addEventListener("click", () => changeQuantity(item.id, 1));
+    element.querySelector(".remove-button").addEventListener("click", () => removeFromCart(item.id));
 
     cartItems.appendChild(element);
   });
@@ -235,6 +218,7 @@ function renderCart() {
 
 function renderHistory() {
   const container = document.getElementById("purchaseHistory");
+  if (!container) return;
 
   if (history.length === 0) {
     container.textContent = "Todavía no realizaste compras.";
@@ -242,11 +226,9 @@ function renderHistory() {
   }
 
   container.innerHTML = "";
-
   history.forEach(order => {
     const element = document.createElement("div");
     element.className = "history-item";
-
     element.innerHTML = `
       <div>
         <strong>Pedido #${order.id}</strong>
@@ -255,7 +237,6 @@ function renderHistory() {
       </div>
       <strong>${formatPrice(order.total)}</strong>
     `;
-
     container.appendChild(element);
   });
 }
@@ -266,8 +247,10 @@ async function finishPurchase() {
     return;
   }
 
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const checkoutBtn = document.getElementById("checkoutButton");
+  if (checkoutBtn) checkoutBtn.disabled = true;
 
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const order = {
     id: Date.now(),
     date: new Date().toLocaleString("es-AR"),
@@ -288,52 +271,50 @@ async function finishPurchase() {
   } catch (error) {
     console.error("No se pudo guardar la compra en Firebase:", error);
     showToast("Compra guardada en este dispositivo.");
+  } finally {
+    if (checkoutBtn) checkoutBtn.disabled = false;
   }
 
   cart = [];
   saveCart();
   renderCart();
-
-  cartDrawer.classList.remove("active");
-  overlay.classList.remove("active");
-  successModal.classList.add("active");
+  closeCart();
+  if (successModal) successModal.classList.add("active");
 }
 
 function showToast(message) {
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
-
   setTimeout(() => {
     toast.classList.remove("show");
   }, 2500);
 }
 
 function openCart() {
-  cartDrawer.classList.add("active");
-  overlay.classList.add("active");
+  if (cartDrawer) cartDrawer.classList.add("active");
+  if (overlay) overlay.classList.add("active");
 }
 
 function closeCart() {
-  cartDrawer.classList.remove("active");
-  overlay.classList.remove("active");
+  if (cartDrawer) cartDrawer.classList.remove("active");
+  if (overlay) overlay.classList.remove("active");
 }
 
-// EVENTOS
-document.getElementById("openCart").addEventListener("click", openCart);
-document.getElementById("closeCart").addEventListener("click", closeCart);
-document.getElementById("checkoutButton").addEventListener("click", finishPurchase);
-
-document.getElementById("closeDetail").addEventListener("click", () => {
-  detailModal.classList.remove("active");
+// EVENTOS (con validación para evitar errores si falta algún botón en el HTML)
+document.getElementById("openCart")?.addEventListener("click", openCart);
+document.getElementById("closeCart")?.addEventListener("click", closeCart);
+document.getElementById("checkoutButton")?.addEventListener("click", finishPurchase);
+document.getElementById("closeDetail")?.addEventListener("click", () => {
+  detailModal?.classList.remove("active");
 });
-
-document.getElementById("closeSuccess").addEventListener("click", () => {
-  successModal.classList.remove("active");
+document.getElementById("closeSuccess")?.addEventListener("click", () => {
+  successModal?.classList.remove("active");
 });
-
-overlay.addEventListener("click", closeCart);
+overlay?.addEventListener("click", closeCart);
 
 // INICIAR PÁGINA
 renderCart();
 renderHistory();
 loadProducts();
+
