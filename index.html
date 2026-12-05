@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATHENAS | Perfumería & Fragancias de Autor</title>
+  <meta name="description" content="ATHENAS: Perfumería fina y fragancias con identidad propia. Elegancia en cada aroma." />
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="ATHENAS inicio">
+        <span class="logo__text">ATHENAS</span>
+      </a>
+
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="productos.html">Fragancias</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+
+      <a class="cart-btn" href="carrito.html" aria-label="Ir al carrito de compras">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-btn__count" id="contadorcarrito" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="hero__badge">Alta Perfumería & Esencias</span>
+          <h1 class="hero__title">Tu esencia, en cada detalle</h1>
+          <p class="hero__text">
+            En <strong>ATHENAS</strong> creamos y seleccionamos fragancias únicas que dejan huella. 
+            Aromas elegantes, duraderos y pensados para acompañar tu estilo todos los días.
+          </p>
+          <div class="hero__actions">
+            <a href="productos.html" class="btn btn--primary">Ver fragancias</a>
+            <a href="contacto.html" class="btn btn--ghost">Contactanos</a>
+          </div>
+        </div>
+        <div class="hero__cards" aria-hidden="true">
+          <div class="hero__card hero__card--1">✨ Femeninos</div>
+          <div class="hero__card hero__card--2">🌿 Masculinos</div>
+          <div class="hero__card hero__card--3">🕯️ Home Spray</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== QUIÉNES SOMOS ===== -->
+    <section class="section" id="nosotros">
+      <div class="container">
+        <h2 class="section__title">Quiénes somos</h2>
+        <p class="about__lead">
+          <strong>ATHENAS</strong> nació con la pasión por el arte de la perfumería y el deseo de acercar aromas sofisticados. Combinamos atención personalizada con esencias de excelente fijación y presentación minimalista.
+        </p>
+        <div class="about__grid">
+          <div class="about__item">
+            <span class="about__icon">🌸</span>
+            <h3>Nuestra esencia</h3>
+            <p>Seleccionamos notas olfativas nobles para ofrecer perfumes con carácter, elegancia y gran perdurabilidad.</p>
+          </div>
+          <div class="about__item">
+            <span class="about__icon">🤍</span>
+            <h3>Asesoramiento</h3>
+            <p>Te ayudamos a encontrar la fragancia ideal según tu piel, tu estilo y cada ocasión especial.</p>
+          </div>
+          <div class="about__item">
+            <span class="about__icon">✨</span>
+            <h3>Calidad y detalle</h3>
+            <p>Cada frasco está pensado para brindar una experiencia sensorial única desde el primer instante.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PRODUCTOS DESTACADOS ===== -->
+    <section class="section section--alt" id="destacados">
+      <div class="container">
+        <h2 class="section__title">Fragancias destacadas</h2>
+        <p class="section__subtitle">Una selección de nuestros aromas más elegidos.</p>
+
+        <!-- Se completa con los productos de Firebase (primeros 4) -->
+        <div class="products" id="boxproductos" data-limite="4"></div>
+
+        <div class="section__cta">
+          <a href="productos.html" class="btn btn--primary">Ver todas las fragancias</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <span class="logo logo--footer">
+          <span class="logo__text" style="font-size: 1.4rem;">ATHENAS</span>
+        </span>
+        <p>Perfumería y fragancias con identidad propia.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Ubicación</h4>
+        <p>📍 Showroom Principal</p>
+        <p>📍 [Completar dirección]</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Teléfonos</h4>
+        <p>📞 [Completar teléfono]</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Seguinos</h4>
+        <p><a href="#" target="_blank" rel="noopener">📷 Instagram</a></p>
+        <p><a href="#" target="_blank" rel="noopener">👍 Facebook</a></p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 ATHENAS · Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <script type="module" src="cargarproductos.js"></script>
+</body>
+</html>
