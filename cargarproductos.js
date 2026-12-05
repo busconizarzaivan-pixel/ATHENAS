@@ -46,7 +46,7 @@ function renderizarFiltros() {
 
 async function cargarDatos() {
   if (!grillaProductos) return;
-  grillaProductos.innerHTML = `<p class="empty">Cargando fragancias de Athenas...</p>`;
+  grillaProductos.innerHTML = `<p class="empty">Cargando productos de tu base de datos...</p>`;
   
   try {
     const snapshot = await getDocs(collection(db, "productos"));
@@ -56,15 +56,9 @@ async function cargarDatos() {
     renderizarCatalogo();
   } catch (error) {
     console.error("Error al conectar con Firebase:", error);
-    // Datos de respaldo para que funcione visualmente antes de conectar Firebase
-    listadoProductos = [
-      { id: "1", nombre: "Athenas Aura", categoria: "femenino", notas: "Jazmín blanco, vainilla y sándalo.", precio: 28500, stock: 10, imagen: "" },
-      { id: "2", nombre: "Athenas Oud Imperial", categoria: "masculino", notas: "Madera de oud, cuero y ámbar.", precio: 32000, stock: 5, imagen: "" },
-      { id: "3", nombre: "Athenas Santal Pure", categoria: "unisex", notas: "Sándalo australiano, iris y almizcle.", precio: 30000, stock: 8, imagen: "" },
-      { id: "4", nombre: "Athenas Home Vanilla", categoria: "home", notas: "Flores blancas y vainilla textil.", precio: 14500, stock: 12, imagen: "" }
-    ];
+    listadoProductos = [];
     renderizarFiltros();
-    renderizarCatalogo();
+    grillaProductos.innerHTML = `<p class="empty">No se pudieron cargar los productos desde la base de datos.</p>`;
   }
 }
 
