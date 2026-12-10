@@ -46,7 +46,7 @@ function renderizarFiltros() {
 
 async function cargarDatos() {
   if (!grillaProductos) return;
-  grillaProductos.innerHTML = `<p class="empty">Cargando productos de tu base de datos...</p>`;
+  grillaProductos.innerHTML = `<p class="empty">Cargando productos...</p>`;
   
   try {
     const snapshot = await getDocs(collection(db, "productos"));
